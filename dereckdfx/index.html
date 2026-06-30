@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dereck Onlyfans</title>
-    <link rel="icon" href="https://1000marcas.net/wp-content/uploads/2022/01/Icon-Onlyfans-Logo.png" type="image/png">
+    <title>Dereck</title>
+    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dhx58lnzb/image/upload/v1782857745/Favicon_Remastered_1_pkoqdz.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
@@ -20,9 +20,39 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes toast-out {
+            from { opacity: 1; transform: translateY(0) scale(1); }
+            to { opacity: 0; transform: translateY(20px) scale(0.95); }
+        }
+        .toast-in {
+            animation: toast-in 0.3s ease-out forwards;
+        }
+        .toast-out {
+            animation: toast-out 0.25s ease-in forwards;
+        }
+        @keyframes splash-logo-grow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.35); }
+        }
+        #splash-logo {
+            animation: splash-logo-grow 3s ease-in-out forwards;
+        }
+        #splash-screen {
+            transition: opacity 0.15s ease-out;
+        }
     </style>
 </head>
 <body class="flex justify-center min-h-screen bg-white text-[#111827]">
+
+    <!-- Splash de carga -->
+    <div id="splash-screen" class="fixed inset-0 bg-white z-[100] flex items-center justify-center">
+        <img id="splash-logo" src="https://res.cloudinary.com/dhx58lnzb/image/upload/v1782856996/Logo_svg_rpsfu5.svg" alt="Logo" class="w-80 h-80 object-contain">
+    </div>
+
 
     <!-- Sidebar Izquierdo -->
     <aside class="hidden md:flex flex-col w-[260px] border-r border-gray-200 h-screen sticky top-0 px-4 py-6 shrink-0">
@@ -104,8 +134,14 @@
                 
                 <!-- Top bar text (Dereck) -->
                 <div class="absolute top-4 left-14 text-white drop-shadow-sm z-10">
-                    <div class="font-bold text-lg leading-tight">Dereck</div>
-                    <div class="text-[13px] font-medium opacity-90">309 Publicaciones · 100M Seguidores · 1B Me gusta</div>
+                    <div class="font-bold text-lg leading-tight flex items-center space-x-1">
+                        <span>Dereck</span>
+                        <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2l2.39 1.4 2.77-.3 1.16 2.53 2.53 1.16-.3 2.77L22 12l-1.4 2.39.3 2.77-2.53 1.16-1.16 2.53-2.77-.3L12 22l-2.39-1.4-2.77.3-1.16-2.53-2.53-1.16.3-2.77L2 12l1.4-2.39-.3-2.77 2.53-1.16 1.16-2.53 2.77.3L12 2z" fill="#00aff0"/>
+                            <path d="M8.5 12.3l2.3 2.3 4.7-4.9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="text-[13px] font-medium opacity-90">309 Publicaciones · 100M Seguidores · 12.4M Me gusta</div>
                 </div>
             </div>
 
@@ -126,7 +162,7 @@
                             <i class="fa-solid fa-gear"></i>
                             <span>EDITAR PERFIL</span>
                         </button>
-                        <button class="border border-gray-200 text-[#00aff0] hover:bg-gray-50 w-9 h-9 flex items-center justify-center rounded-full transition-colors">
+                        <button id="share-profile-btn" class="border border-gray-200 text-[#00aff0] hover:bg-gray-50 w-9 h-9 flex items-center justify-center rounded-full transition-colors">
                             <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </button>
                     </div>
@@ -136,6 +172,10 @@
                 <div class="mt-2">
                     <div class="flex items-center space-x-1">
                         <h1 class="text-xl font-bold text-gray-900">Dereck</h1>
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2l2.39 1.4 2.77-.3 1.16 2.53 2.53 1.16-.3 2.77L22 12l-1.4 2.39.3 2.77-2.53 1.16-1.16 2.53-2.77-.3L12 22l-2.39-1.4-2.77.3-1.16-2.53-2.53-1.16.3-2.77L2 12l1.4-2.39-.3-2.77 2.53-1.16 1.16-2.53 2.77.3L12 2z" fill="#00aff0"/>
+                            <path d="M8.5 12.3l2.3 2.3 4.7-4.9" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
                     </div>
                     <div class="text-gray-500 text-sm flex items-center space-x-1 mt-0.5">
                         <span>@dereckdfx</span>
@@ -303,28 +343,66 @@
 
         <!-- Pestañas (Tabs) -->
         <div class="flex border-t border-b border-gray-200 text-[15px] font-bold text-gray-400">
-            <button class="flex-1 text-center py-4 text-black border-b-2 border-black">NO HAY PUBLICACIONES</button>
-            <button class="flex-1 text-center py-4 hover:text-gray-500 transition-colors uppercase">NO MEDIOS</button>
+            <button id="tab-publicaciones" class="flex-1 text-center py-4 text-black border-b-2 border-black uppercase transition-colors">309 Publicaciones</button>
+            <button id="tab-medios" class="flex-1 text-center py-4 hover:text-gray-500 transition-colors uppercase">582 Medios</button>
         </div>
 
-        <!-- Estado Vacío -->
-        <div class="flex flex-col items-center justify-center pt-16 pb-24 text-gray-300">
-            <svg class="w-40 h-40 opacity-50 mb-4" viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="75" y="30" width="50" height="60" rx="4" stroke="currentColor" stroke-width="4"/>
-                <circle cx="100" cy="55" r="10" fill="currentColor"/>
-                <rect x="85" y="75" width="30" height="4" rx="2" fill="currentColor"/>
-                
-                <g transform="rotate(-15 60 70)">
-                    <rect x="30" y="50" width="45" height="40" rx="4" stroke="currentColor" stroke-width="4"/>
-                    <rect x="42" y="62" width="16" height="16" fill="currentColor"/>
-                </g>
-                
-                <g transform="rotate(15 140 70)">
-                    <rect x="125" y="50" width="45" height="40" rx="4" stroke="currentColor" stroke-width="4"/>
-                    <path d="M147 62 L157 78 L137 78 Z" fill="currentColor"/>
-                </g>
-            </svg>
-            <p class="text-[17px] font-medium text-gray-400">Todavía no hay publicaciones</p>
+        <!-- Contenido Bloqueado -->
+        <div class="px-4 pt-6 pb-8">
+
+            <!-- Panel con candado -->
+            <div class="relative bg-gray-50 rounded-xl overflow-hidden">
+                <svg class="absolute -bottom-6 -right-10 w-72 h-72 text-gray-100" viewBox="0 0 200 200" fill="currentColor"><path d="M44.5,-58.5C56.6,-49.3,64,-33.6,67.8,-17.1C71.6,-0.6,71.8,16.7,64.9,30.9C58,45.1,44,56.2,28.4,63.1C12.8,70,-4.4,72.7,-20.6,68.6C-36.8,64.5,-52,53.6,-61.4,38.9C-70.8,24.2,-74.4,5.7,-70.7,-10.8C-67,-27.3,-56,-41.8,-42.4,-50.9C-28.8,-60,-14.4,-63.7,1.5,-65.7C17.4,-67.7,34.8,-68,44.5,-58.5Z" transform="translate(100 100)"/></svg>
+
+                <div class="relative flex flex-col items-center justify-center py-20">
+                    <div class="w-16 h-16 rounded-2xl border-2 border-gray-300 flex items-center justify-center text-gray-300">
+                        <i class="fa-solid fa-lock text-2xl"></i>
+                    </div>
+                </div>
+
+                <!-- Barra inferior: conteos + botón -->
+                <div class="relative mx-4 mb-4 bg-white border border-gray-200 rounded-xl px-4 py-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <div id="counts-row" class="flex items-center space-x-4 text-gray-500 text-[14px] font-semibold">
+                            <span class="flex items-center space-x-1.5"><i class="fa-regular fa-rectangle-list"></i><span>309</span></span>
+                            <span class="flex items-center space-x-1.5"><i class="fa-regular fa-image"></i><span>461</span></span>
+                            <span class="flex items-center space-x-1.5"><i class="fa-solid fa-video"></i><span>121</span></span>
+                        </div>
+                        <i class="fa-solid fa-lock text-gray-300"></i>
+                    </div>
+                    <button id="subscribe-btn" class="w-full bg-[#00aff0] hover:bg-[#009cd6] text-white rounded-full py-3.5 font-bold text-[15px] tracking-wide transition-colors">
+                        SUSCRÍBETE PARA VER LAS PUBLICACIONES DEL USUARIO
+                    </button>
+                </div>
+            </div>
+
+            <!-- Muestra ilustrativa de publicaciones bloqueadas -->
+            <div class="grid grid-cols-3 gap-1 mt-4">
+                <!-- Tarjeta 1 -->
+                <div class="relative aspect-square bg-gradient-to-br from-gray-200 to-gray-300 rounded-md overflow-hidden flex items-center justify-center">
+                    <i class="fa-solid fa-lock text-white/80 text-xl"></i>
+                    <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-[10px] font-semibold text-white drop-shadow">
+                        <span><i class="fa-solid fa-heart mr-0.5"></i>3.1k</span>
+                        <span><i class="fa-solid fa-comment mr-0.5"></i>340</span>
+                    </div>
+                </div>
+                <!-- Tarjeta 2 -->
+                <div class="relative aspect-square bg-gradient-to-br from-gray-200 to-gray-300 rounded-md overflow-hidden flex items-center justify-center">
+                    <i class="fa-solid fa-lock text-white/80 text-xl"></i>
+                    <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-[10px] font-semibold text-white drop-shadow">
+                        <span><i class="fa-solid fa-heart mr-0.5"></i>1.9k</span>
+                        <span><i class="fa-solid fa-comment mr-0.5"></i>112</span>
+                    </div>
+                </div>
+                <!-- Tarjeta 3 -->
+                <div class="relative aspect-square bg-gradient-to-br from-gray-200 to-gray-300 rounded-md overflow-hidden flex items-center justify-center">
+                    <i class="fa-solid fa-lock text-white/80 text-xl"></i>
+                    <div class="absolute bottom-1.5 left-1.5 right-1.5 flex items-center justify-between text-[10px] font-semibold text-white drop-shadow">
+                        <span><i class="fa-solid fa-heart mr-0.5"></i>5.4k</span>
+                        <span><i class="fa-solid fa-comment mr-0.5"></i>205</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
     </main>
@@ -440,7 +518,97 @@
         <i class="fa-solid fa-question text-xl"></i>
     </button>
 
+    <!-- Toast: enlace copiado -->
+    <div id="copy-toast" class="hidden fixed bottom-6 left-6 max-w-[320px] bg-[#e8f4fd] border border-[#00aff0]/40 text-gray-800 rounded-lg shadow-md px-4 py-3.5 flex items-start justify-between space-x-3 z-50">
+        <p class="text-[15px] leading-snug">¡El enlace al perfil se copió al portapapeles!</p>
+        <button id="copy-toast-close" class="text-gray-400 hover:text-gray-600 shrink-0 mt-0.5">
+            <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+    </div>
+
     <script>
+        // Lógica para alternar entre pestañas Publicaciones / Medios
+        const tabPubli = document.getElementById('tab-publicaciones');
+        const tabMedios = document.getElementById('tab-medios');
+        const subscribeBtn = document.getElementById('subscribe-btn');
+
+        const activeClasses = ['text-black', 'border-b-2', 'border-black'];
+        const inactiveClasses = ['hover:text-gray-500'];
+
+        function setActiveTab(tab) {
+            if (tab === 'publicaciones') {
+                tabPubli.classList.add(...activeClasses);
+                tabPubli.classList.remove(...inactiveClasses);
+                tabMedios.classList.remove(...activeClasses);
+                tabMedios.classList.add(...inactiveClasses);
+                subscribeBtn.textContent = 'SUSCRÍBETE PARA VER LAS PUBLICACIONES DEL USUARIO';
+            } else {
+                tabMedios.classList.add(...activeClasses);
+                tabMedios.classList.remove(...inactiveClasses);
+                tabPubli.classList.remove(...activeClasses);
+                tabPubli.classList.add(...inactiveClasses);
+                subscribeBtn.textContent = 'SUSCRÍBETE PARA VER LOS MEDIOS DEL USUARIO';
+            }
+        }
+
+        if (tabPubli && tabMedios) {
+            tabPubli.addEventListener('click', () => setActiveTab('publicaciones'));
+            tabMedios.addEventListener('click', () => setActiveTab('medios'));
+        }
+
+        // Splash de carga: se quita tras 3.0s
+        const splashScreen = document.getElementById('splash-screen');
+        if (splashScreen) {
+            setTimeout(() => {
+                splashScreen.style.display = 'none';
+            }, 3000);
+        }
+
+        // Lógica para copiar el enlace del perfil
+        const shareBtn = document.getElementById('share-profile-btn');
+        const copyToast = document.getElementById('copy-toast');
+        const copyToastClose = document.getElementById('copy-toast-close');
+        let copyToastTimeout;
+
+        function showCopyToast() {
+            clearTimeout(copyToastTimeout);
+            copyToast.classList.remove('hidden', 'toast-out');
+            copyToast.classList.add('toast-in');
+            copyToastTimeout = setTimeout(hideCopyToast, 4000);
+        }
+
+        function hideCopyToast() {
+            clearTimeout(copyToastTimeout);
+            copyToast.classList.remove('toast-in');
+            copyToast.classList.add('toast-out');
+            setTimeout(() => {
+                copyToast.classList.add('hidden');
+            }, 250);
+        }
+
+        if (shareBtn && copyToast) {
+            shareBtn.addEventListener('click', () => {
+                const username = 'dereckdfx'; // se obtiene del @usuario del perfil
+                const profileUrl = `https://onlyfansview.vercel.app/${username}`;
+
+                navigator.clipboard.writeText(profileUrl).catch(() => {
+                    // Fallback por si el navegador bloquea el acceso al portapapeles
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = profileUrl;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                });
+
+                showCopyToast();
+            });
+        }
+
+        if (copyToastClose && copyToast) {
+            copyToastClose.addEventListener('click', hideCopyToast);
+        }
+
         const toggleBtn = document.getElementById('toggle-bio-btn');
         const bioContainer = document.getElementById('bio-container');
         
